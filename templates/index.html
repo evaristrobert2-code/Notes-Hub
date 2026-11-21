@@ -6,12 +6,17 @@
     <title> Notes hub CS</title>
     <style>
         body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
-        .note { border:1px solid #ddd; border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.6rem; }
+        .note { border:1px solid #ddd; border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.6rem; overflow-wrap:anywhere;}
         .course { color: #555; font-size: 0.9rem; }
     </style>
 </head>
 <body>
   <h1>Notes Hub CS</h1>
+  <form action="/add" method="post">
+      <input name="title" placeholder="note title" required maxlength="80">
+      <input name="course" placeholder="course code" required maxlength="40">
+      <button type="submit">Add note</button>
+  </form>
 
    {% for note in notes %}
    <div class="note">
