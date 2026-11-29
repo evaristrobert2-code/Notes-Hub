@@ -12,10 +12,15 @@
 </head>
 <body>
   <h1>Notes Hub CS</h1>
-  <form action="/add" method="post">
-      <input name="title" placeholder="note title" required maxlength="80">
-      <input name="course" placeholder="course code" required maxlength="40">
-      <button type="submit">Add note</button>
+  <form method="post" action="/add">
+      <input type="text" name="title" placeholder="Note title" maxlength="80" required>
+      <select name="course_id" required>
+         <option value="">Choose a course</option>
+      {% for c in courses%}
+      <option value="{{  c[0]  }}">{{ c[1]  }} - {{ c[2]  }}</option>
+      {% endfor %}
+  </select>
+   <button type ="submit"> Add note </button>
   </form>
 
    {% for note in notes %}

@@ -22,19 +22,23 @@ def init_db():
 def index():
     with get_db() as conn:
         notes = conn.execute("SELECT * FROM notes ORDER BY id DESC ").fetchall()
-    return render_template("index.html", notes=notes)
+        courses = conn.execute("SELECT id , code , name FROM courses")
+    return render_template("index.html", notes=notes,courses=courses)
 
 @app.route("/add", methods=["GET", "POST"])
 def add_note():
     if request.method == "POST":
         title = request.form["title"].strip()
-        course= request.form['course'].strip()
-        if title and course:
+        course_id = request.form["course_id"]
+        if title and course_id:
             with get_db() as conn:
-                 conn.execute(
-                "INSERT INTO notes (title, course) VALUES (?, ?)",
-           (title, course),
-                 )
+                row = conn.execute(
+                    "SELECT code FROM courses WHERE id = ?", (course_id,)
+                ).fetchone()
+                conn.execute(
+                    "INSERT INTO notes (title, course, course_id) VALUES (?, ?, ?)",
+                    (title, row["code"], course_id),
+                )
         return redirect(url_for("index"))
     return render_template("add.html")
 

@@ -2,3 +2,4 @@
 .idea/
 __pycache__/
 *.db
+.course_id/
