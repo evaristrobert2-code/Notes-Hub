@@ -12,6 +12,12 @@
 </head>
 <body>
     <h1>Notes Hub CS</h1>
+
+       <form action="/" method="get">
+        <input type="text" name="q" placeholder="Search notes...">
+        <button type="submit">Search</button>
+    </form>
+
     <form method="Post" action="/add" enctype="multipart/form-data">
       <input type="text" name="title" placeholder="Note title" maxlength="80" required>
       <select name="course_id" required>
@@ -33,7 +39,9 @@
     {% endif %}
        <div class="course"><a href="/course/{{ note.course_id }}">{{ note.course }}</a></div>
    </div>
-  {% endfor %}
+    {% else %}
+    <p>No notes found.</p>
+     {% endfor %}
 
  <p>Notes and past papers for students.</p>
 </body>

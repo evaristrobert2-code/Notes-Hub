@@ -36,7 +36,14 @@ init_db()
 @app.route("/")
 def index():
     with get_db() as conn:
-        notes = conn.execute("SELECT * FROM notes ORDER BY id DESC ").fetchall()
+        q= request.args.get("q", "").strip()
+        if q:
+            notes = conn.execute(
+                "SELECT * FROM notes WHERE title LIKE ? OR course LIKE ? ORDER BY id DESC",
+                (f"%{q}%",f"%{q}%")
+            ).fetchall()
+        else:
+            notes = conn.execute("SELECT* FROM notes ORDER BY id DESC").fetchall()
         courses = conn.execute("SELECT id , code , name FROM courses")
     return render_template("index.html", notes=notes,courses=courses)
 @app.route("/course/<int:course_id>")
