@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notes hub CS</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        .note { border:1px solid #ddd; border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.6rem; }
+    </style>
+</head>
+<body>
+    <a href="/">← All notes</a>
+    <h1>{{ course.code }} - {{ course.name }}</h1>
+
+    {% for note in notes %}
+    <div class="note">
+        <strong>{{ note.title }}</strong>
+            {% if note["filename"] %}
+               <a href="/files/{{ note['filename'] }}">Download PDF</a>
+            {% endif %}
+    </div>
+    {% endfor %}
+</body>
+</html>
