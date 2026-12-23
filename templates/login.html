@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - NOTES HUB CS </title>
+    <style>
+        * { box-sizing: border_box; font-family: Arial, sans-serif;}
+        body { background: #eef2ff; max-width: 400px; margin: 0 auto; padding: 16px; }
+        h1 { color: #4f46e5; text-align: center; margin-top: 60px; }
+        input, button { width: 100%; padding: 14px; font-size: 18px; border-radius: 12px; margin-bottom: 12px; }
+        input { border: 2px solid #4f46e5; }
+        button { background: #4f46e5; color: white; border: none; font-weight: bold; }
+        .error { color: #dc2626; text-align: center; }
+        </style>
+</head>
+<body>
+<h1> Admin only</h1>
+{% if error%}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Enter</button>
+</form>
+</body>

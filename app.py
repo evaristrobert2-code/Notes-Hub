@@ -1,10 +1,13 @@
 import os
 import sqlite3
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for ,send_from_directory, session
 import os,time
 from werkzeug.utils import secure_filename
 from flask import send_from_directory
+from flask import session
 app = Flask(__name__)
+from secret import ADMIN_PASSWORD
+app.secret_key = ADMIN_PASSWORD
 app.config["UPLOAD_FOLDER"] = "uploads"
 app.config["MAX_CONTENT_LENGTH"] = 10* 1024 * 1024
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "notes.db")
@@ -62,8 +65,19 @@ def course_page(course_id):
     return render_template("course.html", course=course, notes=notes)
 
 
+@app.route("/login", methods=["GET","POST"])
+def login():
+    error = None
+    if request.method == "POST":
+        if request.form.get("password")== ADMIN_PASSWORD:
+            session["admin"]= True
+            return redirect(url_for("add_note"))
+        error = "Wrong password"
+    return render_template("login.html", error=error)
 @app.route("/add", methods=["GET", "POST"])
 def add_note():
+    if not session.get("admin"):
+        return redirect(url_for("login"))
     if request.method == "POST":
         title = request.form["title"].strip()
         course_id = request.form["course_id"]
@@ -71,7 +85,7 @@ def add_note():
         filename = None
         if file and file.filename:
             if not file.filename.lower().endswith(".pdf"):
-                return "ONly PDF files are alowed", 400
+                return "ONLY PDF files are allowed", 400
             filename = str(int(time.time())) + "_"+ secure_filename(file.filename)
             file.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
         if title and course_id:
@@ -84,10 +98,12 @@ def add_note():
                     (title, row["code"], course_id,filename)
                 )
         return redirect(url_for("index"))
-    return render_template("add.html")
+    with get_db() as conn:
+        courses = conn.execute("SELECT id, code, name FROM courses").fetchall()
+    return render_template("add.html", courses=courses)
 @app.route("/files/<name>")
 def get_file(name):
-    return send_from_directory(app.config["UPLOAD_FOLDER"],name, as_attachment=True)
+    return send_from_directory(app.config["UPLOAD_FOLDER"],name, as_attachment=False)
 init_db()
 
 if __name__ == '__main__':
